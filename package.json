@@ -1,0 +1,18 @@
+{
+  "name": "joygather",
+  "version": "1.0.0",
+  "description": "Joygather landing page + waitlist — organize parties, remember birthdays, celebrate together",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "pg": "^8.12.0"
+  }
+}
