@@ -1,0 +1,29 @@
+{
+  "_comment": "Platform agent configuration for Joygather (company_id: 18). Controls model routing and token limits to prevent OpenRouter 402 credit failures.",
+  "_task": "244 — Fix OpenRouter 402 credit failures",
+  "_root_cause": "OpenRouter account balance (~3468 tokens) is less than the requested max_tokens (4096), causing HTTP 402 on every Research and Growth agent run.",
+  "agents": {
+    "research": {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "max_tokens": 2048,
+      "reason": "Switched from OpenRouter to direct Anthropic API to bypass credit pool. max_tokens reduced to 2048 as a safety margin."
+    },
+    "growth": {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "max_tokens": 2048,
+      "reason": "Switched from OpenRouter to direct Anthropic API to bypass credit pool. max_tokens reduced to 2048 as a safety margin."
+    },
+    "tenant_engineering": {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "max_tokens": 4096,
+      "reason": "Already routed to Anthropic directly — no OpenRouter dependency."
+    }
+  },
+  "openrouter_fallback": {
+    "enabled": false,
+    "note": "Disabled until OpenRouter account is topped up to at least $10 (visit https://openrouter.ai/settings/credits). Re-enable by setting enabled: true and removing provider overrides above."
+  }
+}
