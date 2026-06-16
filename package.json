@@ -1,0 +1,14 @@
+{
+  "name": "joygather-stability",
+  "version": "1.0.0",
+  "description": "End-to-end stability check for the Joygather landing page",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node smoke/check.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
