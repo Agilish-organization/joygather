@@ -1,0 +1,14 @@
+{
+  "name": "joygather-stability-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end stability check for the Joygather landing page (page load, assets, waitlist signup).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node check.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
